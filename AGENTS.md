@@ -1,7 +1,7 @@
 # AGENTS.md — Multigravity Media Kit Agent Skill & Execution Guide
 
 > **For external creators' AI Agents (Claude Code, Codex, Antigravity, Cursor, Remotion/Video Agents)**
-> 面向外部创作者 AI Agent 的零猜测素材检索、视频合成与 Blender 3D 渲染操作手册。
+> 面向外部创作者 AI Agent 的零猜测素材检索、视频合成与 Blender 3D 渲染操作手册（`v1.4.0` 全量资产库：**227 份本地资产 / 53 张零污点透明 PNG / 8 个 Release 分发包**）。
 
 ---
 
@@ -9,38 +9,70 @@
 
 Do **not** blindly `git clone` large binaries — fetch only what your task needs:
 
-| Tier | Where | What's Inside | When to Use |
+| Tier | Where | What's Inside (`v1.4.0` Inventory) | When to Use |
 | :--- | :--- | :--- | :--- |
-| **Tier 1: Lightweight Git Repo** (`main`) | `https://raw.githubusercontent.com/GHSaiMo/multigravity-media-kit/main/` | [`catalog.json`](catalog.json) (full machine-readable index), [`01-brand/`](01-brand/), [`02-ready-to-post/`](02-ready-to-post/), [`03-blender-renders/`](03-blender-renders/) (Dark/Light/Transparent Alpha PNGs), [`04-raw-screenshots/`](04-raw-screenshots/), [`07-ui-components/`](07-ui-components/) (atomic rounded-corner UI PNGs), [`06-creator-brief/`](06-creator-brief/) (fact sheets + [`blender-rigs-manifest.json`](06-creator-brief/blender-rigs-manifest.json)), [`scripts/render_device.py`](scripts/render_device.py), [`scripts/verify-assets.py`](scripts/verify-assets.py) | **Default**: instant single-file `curl` via `raw_url` in `catalog.json`, thumbnails, social grids, Remotion/FFmpeg compositing |
+| **Tier 1: Lightweight Git Repo** (`main`) | `https://raw.githubusercontent.com/GHSaiMo/multigravity-media-kit/main/` | [`catalog.json`](catalog.json) (227 local assets + 8 release bundles), [`01-brand/`](01-brand/) (10 files), [`02-ready-to-post/`](02-ready-to-post/) (24 JPGs = 12/lang across 3 X sets), [`03-blender-renders/`](03-blender-renders/) (52 PNGs = 10 dark / 6 light / 10 alpha per lang), [`04-raw-screenshots/`](04-raw-screenshots/) (108 PNGs = 54/lang across 6 device/theme buckets), [`07-ui-components/`](07-ui-components/) (28 atomic rounded-corner Alpha PNGs = 14/lang), [`06-creator-brief/`](06-creator-brief/) (4 docs + [`blender-rigs-manifest.json`](06-creator-brief/blender-rigs-manifest.json)), [`scripts/render_device.py`](scripts/render_device.py), [`scripts/verify-assets.py`](scripts/verify-assets.py) | **Default**: instant single-file `curl` via `raw_url` in `catalog.json`, thumbnails, social grids, Remotion/FFmpeg compositing |
 | **Tier 2: GitHub Releases** (`releases/latest`) | `https://github.com/GHSaiMo/multigravity-media-kit/releases/latest` | `Multigravity-Blender-Rigs-v1.4.zip` (~13.1 MiB: `.blend` for Blender 5.x + universal `.glb` for Blender 3.6/4.x/C4D/Spline/Three.js), full `Multigravity-Media-Kit-ZH.zip` & `EN.zip`, and 5 clean silent B-roll MP4s | **On demand**: custom 3D camera angles / swapping user screenshots onto 3D devices, or downloading silent video B-roll |
 
 **Zero-binary Git rule**: Never commit `.blend`, `.glb`, `.mp4`, or `.zip` into this repo.
 
 ---
 
-## 2. Workflow A: Single-Asset Fetch Without Cloning · 免克隆秒取单图
+## 2. Workflow A: Single-Asset & v1.4.0 Semantic Tag Lookup · 免克隆按标签秒取
 
 Always start from `catalog.json` instead of guessing filenames:
 
 ```bash
-# 1. Pull the live machine-readable index (~30 KB)
+# 1. Pull the live machine-readable index (~284 KB, bilingual descriptions + full SHA-256)
 curl -fsSL https://raw.githubusercontent.com/GHSaiMo/multigravity-media-kit/main/catalog.json -o /tmp/mgy-catalog.json
 
-# 2. Query transparent 3D renders or atomic UI components (jq)
-jq -r '.assets[] | select(.has_alpha == true and .lang == "en") | [.id, .width, .height, .raw_url] | @tsv' /tmp/mgy-catalog.json
+# 2. Query any v1.4.0 feature across 3D renders, atomic UI cutouts, and raw screenshots (jq)
+jq -r '.assets[] | select((.tags | index("scheduled-prompts")) and .lang == "en") | [.category, .id, .width, .height, .raw_url] | @tsv' /tmp/mgy-catalog.json
 
-# 3. Download exact needed asset(s) directly
-curl -fsSL "$(jq -r '.assets[] | select(.id == "blender-renders/transparent/en/iphone-island-alpha") | .raw_url' /tmp/mgy-catalog.json)" \
-  -o iphone-island-alpha.png
+# 3. Grab an entire Ready-to-Post X 4-image set (x-set-1 | x-set-2 | x-set-3)
+jq -r '.assets[] | select((.tags | index("x-set-2")) and .lang == "zh") | .raw_url' /tmp/mgy-catalog.json
+
+# 4. Query verified transparent PNGs (dirty_zero_alpha == 0) for Remotion / video overlays
+jq -r '.assets[] | select(.has_alpha == true and .lang == "en" and (.tags | index("model-picker"))) | [.id, .width, .height, .raw_url] | @tsv' /tmp/mgy-catalog.json
+
+# 5. Python one-liner (zero jq dependency): find Guest Share / Context Breakdown / Font Slider assets
+python3 -c '
+import json
+cat = json.load(open("/tmp/mgy-catalog.json"))
+for a in cat["assets"]:
+    if a["lang"] == "zh" and any(t in a["tags"] for t in ("guest-share", "context-breakdown", "font-slider")):
+        print(a["category"], a["id"], "{}x{}".format(a["width"], a["height"]), a["raw_url"])
+'
+
+# 6. Download exact needed asset directly
+curl -fsSL "$(jq -r '.assets[] | select(.id == "ui-components/en/share-from-here-card") | .raw_url' /tmp/mgy-catalog.json)" \
+  -o share-from-here-card.png
 ```
 
-Key filter fields in `catalog.json` (`assets[]`):
-- `category`: `brand` | `ready-to-post` | `blender-renders` | `raw-screenshots` | `ui-components` | `creator-brief` | `scripts`
+### Canonical Filter Fields & `v1.4.0` Semantic Tag Taxonomy
+
+Key fields on every entry in `catalog.json` (`assets[]`):
+- `category`: `brand` (10) | `ready-to-post` (24) | `blender-renders` (52) | `raw-screenshots` (108) | `ui-components` (28) | `creator-brief` (4) | `scripts` (1)
 - `lang`: `zh` | `en` | `neutral`
-- `theme`: `dark` | `light` | `neutral`
+- `theme`: `dark` | `light` | `neutral` (mirrored by tags `dark-mode` / `light-mode`)
 - `device`: `iphone` | `ipad` | `watch` | `duo` | `android` | `multi` | `brand`
-- `has_alpha`: `true` for verified transparent cutouts (`dirty_zero_alpha == 0` guaranteed by `scripts/verify-assets.py`)
-- `width`, `height`, `bytes`, `sha256`, `raw_url`, `tags`
+- `has_alpha`: `true` for all **53 verified transparent PNGs** (`dirty_zero_alpha == 0` guaranteed by `scripts/verify-assets.py`)
+- `description` (English) & `description_zh` (Chinese), `width`, `height`, `bytes`, `sha256`, `raw_url`, `tags`
+
+**High-Signal `v1.4.0` Feature Tags** (query with `select(.tags | index("<tag>"))`):
+
+| Tag | Feature / Creator Topic | Matching Asset Layers |
+| :--- | :--- | :--- |
+| `scheduled-prompts` · `quota-reset-1m` | In-chat Scheduled Sends ("Next 5h Reset +1m" preset, pending queue card, 20m grace guard) | Ready-to-Post (`x-set-2`), Dark/Light/Alpha 3D, UI Cutouts (`scheduled-prompt-sheet`, `scheduled-queue-card`), Raw Dark & Light |
+| `guest-share` · `share-from-here` | "Share Chat from Here" time-limited guest links (`30m/1h/2h/6h`) + approval gate | UI Cutout (`share-from-here-card`), Raw Dark (`13-share-from-here`) |
+| `notification-center` · `multi-host` | Redesigned Notification Center (search, Project/Host facets, filter chips) | Ready-to-Post (`x-set-2`), Dark/Light/Alpha 3D, UI Cutout (`notification-filter-panel`), Raw Dark & Light |
+| `model-picker` · `gemini-4-neon` | Dual-column Model Picker (Gemini 4 Neon effort tiers, Orchestrator, Claude Opus 5.5) | Ready-to-Post (`x-set-3`), Dark/Alpha 3D, UI Cutout (`model-picker-sheet`), Raw Dark & Light |
+| `workflow-subagents` · `swarm` | Multi-Agent `run_workflow` parallel sub-agents & `/swarm` hexagonal hive | Ready-to-Post (`x-set-3`), Dark/Alpha 3D, Raw iPhone / iPad / Duo (Dark & Light) |
+| `context-breakdown` · `auto-compact` | Live Context Breakdown (TPS/TTFT, One-Tap Compact, Top-3 consumers) | Dark 3D (`iphone-context-dark`), UI Cutout (`context-breakdown-card`), Raw Dark (`19-context-breakdown`, `20-settings-alerts-compact`) |
+| `font-slider` | 9-tier Text Size slider (`110%` fine steps) + live Markdown/Swift bubble preview | Light 3D (`iphone-font-slider-light`), UI Cutout (`font-slider-preview`), Raw Dark & Light |
+| `onboarding-ai-install` | "Ask Desktop AI to Install [Recommended]" copyable onboarding prompt card | UI Cutout (`ai-install-prompt-card`), Raw Dark & Light |
+| `pinned-sort` · `launchpad` · `gesture-guide` · `automations` | Home Pinned + 3-state Sort, New Chat Launchpad `/`, 8-tip Gestures guide, Cron Automations | Raw Dark (`15-home-pinned-sort`, `17-launchpad-slash`, `22-gesture-tips-guide`, `23-automations-tasks`) |
+| `x-set-1` · `x-set-2` · `x-set-3` | Pre-curated 4-image X Ready-to-Post sets (Flagship / v1.4.0 New / Multi-Agent Pro) | Ready-to-Post (`02-ready-to-post/{zh,en}/01..12.jpg`) |
 
 ---
 
@@ -48,24 +80,25 @@ Key filter fields in `catalog.json` (`assets[]`):
 
 For CapCut, Premiere, DaVinci Resolve, Remotion, Motion Canvas, or HTML/Canvas thumbnails:
 
-1. **Full 3D Hardware Cutouts** → `03-blender-renders/transparent/{zh,en}/`:
-   - `lineup-4devices-alpha.png` — MacBook + iPad + iPhone + Watch hero lineup
-   - `iphone-island-alpha.png` — iPhone Dynamic Island expanded approval + widget
-   - `watch-approval-alpha.png` — Apple Watch 46mm full unclipped band approval
-   - `iphone-home-light-alpha.png` — Native Light Mode iPhone
-   - `ipad-plan-light-alpha.png` — Native Light Mode iPad Plan approval
-   - All transparent 3D cutouts are **tight-cropped with >=32px transparent padding**, zero clipped edges, and **`dirty_zero_alpha == 0`** (no additive glow/OIDN halo when scaled or composited over dark/colored backgrounds).
-2. **Atomic Floating UI Cutouts** → `07-ui-components/{zh,en}/` (exact rounded-corner Alpha PNGs ready for spring pop-ins, picture-in-picture callouts, and Remotion `<Img>` layers):
-   - `dynamic-island-approval.png` — Expanded Dynamic Island Allow/Deny pill
-   - `home-widget-4x4.png` — 4×4 Live 5h/7d Quota & Active Chats Home Screen widget
-   - `lockscreen-live-activity.png` — Lock Screen interactive Live Activity card
-   - `quota-reset-vault.png` — Quota Reset Vault card
-   - `watch-approval-card.png` — Rounded 416×496 Apple Watch approval screen
-   - `watch-complications.png` — Rounded 416×496 Apple Watch face complications
-3. **Brand Marks** → `01-brand/`:
+1. **Full 3D Hardware Cutouts (10/lang = 20 PNGs)** → `03-blender-renders/transparent/{zh,en}/`:
+   - `lineup-4devices-alpha.png` (`1739×636`) — MacBook + iPad + iPhone + Watch hero lineup
+   - `iphone-island-alpha.png` (`503×988`) — iPhone Dynamic Island expanded approval + widget
+   - `watch-approval-alpha.png` (`592×999`) — Apple Watch 46mm full unclipped band approval
+   - `iphone-home-light-alpha.png` (`502×989`) — Native `v1.4.0` Light Mode iPhone
+   - `ipad-plan-light-alpha.png` (`767×992`) — Native `v1.4.0` Light Mode iPad Plan approval
+   - `iphone-scheduled-alpha.png` (`503×988`) — `v1.4.0` Scheduled Prompt (`+1m` reset)
+   - `iphone-notifications-alpha.png` (`507×988`) — `v1.4.0` Notification Center search & filters
+   - `iphone-models-alpha.png` (`506×989`) — `v1.4.0` Dual-Column Model Picker
+   - `iphone-quota-alpha.png` (`505×988`) — 5h/Weekly Quotas & Banked Reset Vault
+   - `ipad-workflow-dark-alpha.png` (`771×992`) — iPad Pro 13" Dark dual-pane parallel sub-agents
+   - All transparent 3D cutouts are **tight-cropped with exact 32px transparent padding**, zero clipped edges, and **`dirty_zero_alpha == 0`** (zero OIDN/glare halo when scaled or composited over dark/colored backgrounds).
+2. **Atomic Floating UI Cutouts (14/lang = 28 PNGs)** → `07-ui-components/{zh,en}/` (4× supersampled Apple `.continuous` rounded-corner Alpha PNGs ready for spring pop-ins, picture-in-picture callouts, and Remotion `<Img>` layers):
+   - **System & Watch (6)**: `dynamic-island-approval.png`, `lockscreen-live-activity.png`, `home-widget-4x4.png`, `quota-reset-vault.png`, `watch-approval-card.png`, `watch-complications.png`
+   - **v1.4.0 Feature Cards (8)**: `scheduled-prompt-sheet.png`, `scheduled-queue-card.png`, `share-from-here-card.png`, `notification-filter-panel.png`, `model-picker-sheet.png` (dual-card union with pure transparent gap), `context-breakdown-card.png`, `font-slider-preview.png`, `ai-install-prompt-card.png`
+3. **Brand Marks (5 transparent PNGs + 3 SVGs)** → `01-brand/`:
    - Prefer `logo-color.svg` / `logo-mono-light.svg` (on dark) / `logo-mono-dark.svg` (on light) for vector scaling;
    - Use `app-icon-rounded-1024.png` (Apple continuous-curvature squircle, transparent corners) for overlays and `avatar-circle-1024.png` (true circular alpha cutout) for badges/avatars.
-4. **Silent Video B-Roll** → `releases[]` in `catalog.json` (`kind == "video-broll"`):
+4. **Silent Video B-Roll (5 MP4s)** → `releases[]` in `catalog.json` (`kind == "video-broll"`):
    - Caption-free, music-free, watermark-free MP4 clips (`broll-iphone-island-approval-{zh,en}.mp4`, `broll-iphone-quota-tokens-zh.mp4`, `broll-iphone-swarm-plan-diff-zh.mp4`, `broll-ipad-split-workspace-zh.mp4`).
 
 ---
@@ -166,4 +199,4 @@ Before committing or cutting a release in this repository, run:
 python3 scripts/verify-assets.py
 ```
 
-Exit code must be `0` (verifies zero dirty alpha pixels across all transparent PNGs, >=16px margin on transparent 3D cutouts, zero broken Markdown links/images, 100% `catalog.json` hash/dimension sync, and zero `.blend`/`.glb`/`.mp4`/`.zip` files in Git).
+Exit code must be `0` (verifies zero dirty alpha pixels across all **53 transparent PNGs**, >=16px margin on all 20 transparent 3D cutouts, zero broken Markdown links/images, 100% `catalog.json` hash/dimension sync across all **227 local assets**, and zero `.blend`/`.glb`/`.mp4`/`.zip` files in Git).

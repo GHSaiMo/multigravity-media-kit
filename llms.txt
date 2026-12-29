@@ -1,19 +1,20 @@
-# Multigravity Official Creator Media & Press Kit
+# Multigravity Official Creator Media & Press Kit (v1.4.0)
 
 > Independent MIT open-source native mobile companion for Google Antigravity (iOS, iPadOS, watchOS, Android, Web).
 > Open Creator Media License: free for commercial and non-commercial videos, reviews, thumbnails, tutorials, and remixes without permission DMs.
 > Official X handle: @MultigravityApp | Website: https://multigravity.app/
+> Current Inventory: 227 local assets (53 verified zero-halo transparent PNGs, 24 ready-to-post visuals across 3 thematic X 4-image sets, 52 Blender 3D studio renders, 28 atomic rounded-corner UI cutouts, 108 frameless raw screenshots) + 8 GitHub Release bundles.
 
 ## Start Here (For AI Agents)
 
-- [AGENTS.md](https://raw.githubusercontent.com/GHSaiMo/multigravity-media-kit/main/AGENTS.md): Complete bilingual (ZH/EN) Agent execution guide — 2-tier architecture, curl/jq single-asset fetch, Remotion/video compositing, Blender 5.x (.blend) vs 4.x/C4D/Three.js (.glb) custom rendering workflow, and brand/accuracy rules.
-- [catalog.json](https://raw.githubusercontent.com/GHSaiMo/multigravity-media-kit/main/catalog.json): Machine-readable index of EVERY asset in the repository (brand icons, ready-to-post visuals, Blender 3D dark/light/alpha PNGs, raw screenshots, atomic UI component cutouts, creator briefs, render script) plus GitHub Release bundles, with real width, height, bytes, sha256, has_alpha, dirty_zero_alpha, raw_url, lang, theme, device, and tags.
+- [AGENTS.md](https://raw.githubusercontent.com/GHSaiMo/multigravity-media-kit/main/AGENTS.md): Complete bilingual (ZH/EN) Agent execution guide — 2-tier architecture, curl/jq/Python v1.4.0 semantic tag lookup (`scheduled-prompts`, `quota-reset-1m`, `guest-share`, `notification-center`, `pinned-sort`, `model-picker`, `launchpad`, `workflow-subagents`, `context-breakdown`, `font-slider`, `gesture-guide`, `automations`, `onboarding-ai-install`, `x-set-1`/`x-set-2`/`x-set-3`), Remotion/video compositing, Blender 5.x (.blend) vs 4.x/C4D/Three.js (.glb) custom rendering workflow, and brand/accuracy rules.
+- [catalog.json](https://raw.githubusercontent.com/GHSaiMo/multigravity-media-kit/main/catalog.json): Machine-readable index of all 227 local assets (10 brand, 24 ready-to-post, 52 Blender 3D dark/light/alpha renders, 108 raw screenshots, 28 atomic UI cutouts, 4 creator briefs, 1 render script) plus 8 GitHub Release bundles, with exact width, height, bytes, sha256, has_alpha, dirty_zero_alpha, raw_url, lang, theme, device, tags, and bilingual descriptions (`description` + `description_zh`).
 - [blender-rigs-manifest.json](https://raw.githubusercontent.com/GHSaiMo/multigravity-media-kit/main/06-creator-brief/blender-rigs-manifest.json): Machine-readable manifest of the 3 portable Blender 5.x (.blend) + universal glTF 2.0 (.glb) 3D hardware rigs, standardized object/screen material names, exact screen aspect ratios, and camera presets.
 
 ## Documentation & Creator Briefs
 
-- [README.md](https://raw.githubusercontent.com/GHSaiMo/multigravity-media-kit/main/README.md): Main repository overview (Chinese default) with visual previews.
-- [README_EN.md](https://raw.githubusercontent.com/GHSaiMo/multigravity-media-kit/main/README_EN.md): Main repository overview (English) with visual previews.
+- [README.md](https://raw.githubusercontent.com/GHSaiMo/multigravity-media-kit/main/README.md): Main repository overview (Chinese default) showcasing all 3 X Ready-to-Post sets, 14/lang atomic UI cutouts, 26/lang Blender 3D renders, and 54/lang categorized raw screenshots.
+- [README_EN.md](https://raw.githubusercontent.com/GHSaiMo/multigravity-media-kit/main/README_EN.md): Main repository overview (English) with identical v1.4.0 visual galleries and categorized inventories.
 - [Fact Sheet (ZH)](https://raw.githubusercontent.com/GHSaiMo/multigravity-media-kit/main/06-creator-brief/fact-sheet-zh.md): Verified Chinese talking points, v1.4.0 highlights, architecture accuracy checklist, and quick-start commands.
 - [Fact Sheet (EN)](https://raw.githubusercontent.com/GHSaiMo/multigravity-media-kit/main/06-creator-brief/fact-sheet-en.md): Verified English talking points, v1.4.0 highlights, architecture accuracy checklist, and quick-start commands.
 - [Official Links & Handles](https://raw.githubusercontent.com/GHSaiMo/multigravity-media-kit/main/06-creator-brief/links-and-handles.md): Canonical URLs (Website, Main Repo, App Store, Google Play, TestFlight, Homebrew, @MultigravityApp).
@@ -23,5 +24,5 @@
 ## Scripts & Large Release Downloads
 
 - [render_device.py](https://raw.githubusercontent.com/GHSaiMo/multigravity-media-kit/main/scripts/render_device.py): Cross-platform Blender CLI script to swap custom screenshots into .blend or .glb rigs with auto GPU/CPU detection and clean alpha output.
-- [verify-assets.py](https://raw.githubusercontent.com/GHSaiMo/multigravity-media-kit/main/scripts/verify-assets.py): Zero-dependency Python 3 QA gate validating transparent PNG alpha purity, margins, Markdown links, catalog.json hashes, and clean Git tree.
+- [verify-assets.py](https://raw.githubusercontent.com/GHSaiMo/multigravity-media-kit/main/scripts/verify-assets.py): Zero-dependency Python 3 QA gate validating transparent PNG alpha purity (53 transparent PNGs), margins, Markdown links, catalog.json hashes (227 assets), and clean Git tree.
 - [GitHub Releases (Latest)](https://github.com/GHSaiMo/multigravity-media-kit/releases/latest): Hosts `Multigravity-Blender-Rigs-v1.4.zip`, `Multigravity-Media-Kit-ZH.zip`, `Multigravity-Media-Kit-EN.zip`, and 5 clean silent video B-roll MP4 clips.
