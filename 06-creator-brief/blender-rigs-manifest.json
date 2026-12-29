@@ -1,0 +1,474 @@
+{
+  "schema_version": "1.0.0",
+  "bundle_version": "v1.4",
+  "repo": "GHSaiMo/multigravity-media-kit",
+  "release_asset": "Multigravity-Blender-Rigs-v1.4.zip",
+  "download_url": "https://github.com/GHSaiMo/multigravity-media-kit/releases/latest/download/Multigravity-Blender-Rigs-v1.4.zip",
+  "versioned_url": "https://github.com/GHSaiMo/multigravity-media-kit/releases/download/v1.4.0/Multigravity-Blender-Rigs-v1.4.zip",
+  "cli_renderer": "scripts/render_device.py",
+  "generated_with": "Blender 5.3.0",
+  "legal_notice": "All 3D hardware rigs are procedurally constructed generic device mockups for UI showcase and creator video composition. Apple, MacBook, iPad, iPhone, Apple Watch, Dynamic Island, and watchOS are trademarks of Apple Inc.; Google and Antigravity are trademarks of Google LLC. Independent MIT open-source project; not affiliated with Apple or Google.",
+  "compatibility": {
+    "blend": {
+      "recommended_blender": ">=5.0 (authored in Blender 5.3.0)",
+      "portable_packed_textures": true,
+      "external_path_dependencies": 0,
+      "compositor_disabled_by_default": true,
+      "animation_frozen": true,
+      "notes": "Blender 5.x .blend files include dark studio lighting, calibrated cameras (shift_x=0), MGY_Backdrop/MGY_Wavefront roots, direct MGY_Screen_Tex -> MGY_Screen_Emission links, and 100% packed English default textures. Blender 5.x render.use_compositing is False with compositing_node_group cleared (no LaunchCompositor/Glare washout)."
+    },
+    "glb": {
+      "standard": "glTF 2.0 binary (.glb)",
+      "recommended_tools": [
+        "Blender 3.6 / 4.x / 5.x",
+        "Cinema 4D",
+        "Spline",
+        "Three.js / React Three Fiber",
+        "Apple Keynote / macOS QuickLook"
+      ],
+      "coordinate_system": "glTF 2.0 standard Y-up (+Y up, +Z front; imports upright into Blender Z-up as +Z up, -Y front)",
+      "device_meshes_only": true,
+      "studio_backdrop_excluded": true,
+      "screen_shader": "Principled BSDF with embedded emissiveTexture (KHR_materials_emissive_strength) preserving MGY_Screen_* material names",
+      "notes": "Use .glb on Blender 3.6/4.x or any non-Blender 3D/web tool. Works directly with scripts/render_device.py --input <rig.glb>."
+    }
+  },
+  "screen_uv_specs": {
+    "MGY_Screen_MacBook": {
+      "device": "macbook",
+      "display_mesh": "MGY_Display_MacBook",
+      "recommended_resolution": [
+        2840,
+        1620
+      ],
+      "aspect_ratio": 1.7531,
+      "aspect_label": "2840x1620 (~16:9.1)",
+      "uv_layer": "UVMap",
+      "uv_bounds": {
+        "u": [
+          0.0,
+          1.0
+        ],
+        "v": [
+          0.0,
+          1.0
+        ]
+      },
+      "tex_node_name": "MGY_Screen_Tex"
+    },
+    "MGY_Screen_iPad": {
+      "device": "ipad",
+      "display_mesh": "MGY_Display_iPad",
+      "recommended_resolution": [
+        2064,
+        2752
+      ],
+      "aspect_ratio": 0.75,
+      "aspect_label": "2064x2752 (3:4 portrait)",
+      "uv_layer": "UVMap",
+      "uv_bounds": {
+        "u": [
+          0.0,
+          1.0
+        ],
+        "v": [
+          0.0,
+          1.0
+        ]
+      },
+      "tex_node_name": "MGY_Screen_Tex"
+    },
+    "MGY_Screen_iPhone": {
+      "device": "iphone",
+      "display_mesh": "MGY_Display_iPhone",
+      "recommended_resolution": [
+        1206,
+        2622
+      ],
+      "aspect_ratio": 0.46,
+      "aspect_label": "1206x2622 (~9:19.5 portrait)",
+      "uv_layer": "UVMap",
+      "uv_bounds": {
+        "u": [
+          0.0,
+          1.0
+        ],
+        "v": [
+          0.0,
+          1.0
+        ]
+      },
+      "tex_node_name": "MGY_Screen_Tex"
+    },
+    "MGY_Screen_Watch": {
+      "device": "watch",
+      "display_mesh": "MGY_Display_Watch",
+      "recommended_resolution": [
+        416,
+        496
+      ],
+      "aspect_ratio": 0.8387,
+      "aspect_label": "416x496 (46mm watchOS)",
+      "uv_layer": "Native 46mm",
+      "uv_bounds": {
+        "u": [
+          0.0,
+          1.0
+        ],
+        "v": [
+          0.0,
+          1.0
+        ]
+      },
+      "tex_node_name": "MGY_Screen_Tex"
+    }
+  },
+  "rigs": [
+    {
+      "id": "multigravity-lineup-4devices",
+      "title": "4-Device Studio Lineup (MacBook + iPad + iPhone + Apple Watch)",
+      "frozen_source_pose": "Lineup.blend frame 1278 (all animation tracks cleared)",
+      "blend": {
+        "path": "blend/multigravity-lineup-4devices.blend",
+        "bytes": 2216987,
+        "sha256": "0eb2572811a232d05a66c83ee675ae521577fd8599d8b524c0af3bc3cef35448",
+        "objects": 452,
+        "materials": 25,
+        "packed_images": 4,
+        "collections": [
+          "MGY_Devices",
+          "MGY_Studio_Backdrop",
+          "MGY_Lighting",
+          "MGY_Cameras"
+        ]
+      },
+      "glb": {
+        "path": "glb/multigravity-lineup-4devices.glb",
+        "bytes": 19047356,
+        "sha256": "2e00970bd0d6858ea1e6174292b408e2260268f845e4322ee296bb0ab4034540",
+        "meshes": 315,
+        "materials": 20,
+        "embedded_images": 4,
+        "verts_evaluated": 257074,
+        "polys_evaluated": 241617
+      },
+      "device_roots": [
+        "MGY_MacBook",
+        "MGY_iPad",
+        "MGY_iPhone",
+        "MGY_Watch"
+      ],
+      "studio_backdrop_roots": [
+        "MGY_Backdrop",
+        "MGY_Wavefront"
+      ],
+      "cameras": [
+        {
+          "name": "MGY_Camera_Lineup",
+          "active": true,
+          "lens_mm": 58.5,
+          "shift": [
+            0.0,
+            0.0
+          ],
+          "location": [
+            0.0402,
+            -0.3087,
+            27.0998
+          ],
+          "viewport_projection": {
+            "u": [
+              0.05,
+              0.95
+            ],
+            "v": [
+              0.2001,
+              0.7399
+            ]
+          }
+        }
+      ],
+      "screen_slots": [
+        {
+          "material": "MGY_Screen_MacBook",
+          "tex_node": "MGY_Screen_Tex",
+          "device_root": "MGY_MacBook",
+          "display_mesh": "MGY_Display_MacBook",
+          "default_image": "mgy_screen_macbook_en.png",
+          "resolution": [
+            2840,
+            1620
+          ],
+          "aspect_ratio": 1.7531
+        },
+        {
+          "material": "MGY_Screen_iPad",
+          "tex_node": "MGY_Screen_Tex",
+          "device_root": "MGY_iPad",
+          "display_mesh": "MGY_Display_iPad",
+          "default_image": "mgy_screen_ipad_en.png",
+          "resolution": [
+            2064,
+            2752
+          ],
+          "aspect_ratio": 0.75
+        },
+        {
+          "material": "MGY_Screen_iPhone",
+          "tex_node": "MGY_Screen_Tex",
+          "device_root": "MGY_iPhone",
+          "display_mesh": "MGY_Display_iPhone",
+          "default_image": "mgy_screen_iphone_quota_en.png",
+          "resolution": [
+            1206,
+            2622
+          ],
+          "aspect_ratio": 0.46
+        },
+        {
+          "material": "MGY_Screen_Watch",
+          "tex_node": "MGY_Screen_Tex",
+          "device_root": "MGY_Watch",
+          "display_mesh": "MGY_Display_Watch",
+          "default_image": "mgy_screen_watch_approval_en.png",
+          "resolution": [
+            416,
+            496
+          ],
+          "aspect_ratio": 0.8387
+        }
+      ]
+    },
+    {
+      "id": "multigravity-iphone-hero",
+      "title": "Standalone Centered Phone Hero (6.3-inch Pro)",
+      "frozen_source_pose": "Extracted from Lineup.blend, centered at origin with hero yaw (-16 deg)",
+      "blend": {
+        "path": "blend/multigravity-iphone-hero.blend",
+        "bytes": 1829647,
+        "sha256": "79862e32df4a84056c335268582937015b2e70bbb9635d38edb73e65fd62be00",
+        "objects": 141,
+        "materials": 10,
+        "packed_images": 1,
+        "collections": [
+          "MGY_Devices",
+          "MGY_Studio_Backdrop",
+          "MGY_Lighting",
+          "MGY_Cameras"
+        ]
+      },
+      "glb": {
+        "path": "glb/multigravity-iphone-hero.glb",
+        "bytes": 3179948,
+        "sha256": "c890133e500a2369e2c030d4031d5736c396ca5389c627e9c6f075839942ab57",
+        "meshes": 15,
+        "materials": 5,
+        "embedded_images": 1,
+        "verts_evaluated": 15916,
+        "polys_evaluated": 14565
+      },
+      "device_roots": [
+        "MGY_iPhone"
+      ],
+      "studio_backdrop_roots": [
+        "MGY_Backdrop",
+        "MGY_Wavefront"
+      ],
+      "cameras": [
+        {
+          "name": "MGY_Camera_Center",
+          "active": true,
+          "lens_mm": 68.0,
+          "shift": [
+            0.0,
+            0.0
+          ],
+          "location": [
+            0.045,
+            -0.0049,
+            16.8794
+          ],
+          "viewport_projection": {
+            "u": [
+              0.3934,
+              0.6066
+            ],
+            "v": [
+              0.1,
+              0.9
+            ]
+          }
+        }
+      ],
+      "screen_slots": [
+        {
+          "material": "MGY_Screen_iPhone",
+          "tex_node": "MGY_Screen_Tex",
+          "device_root": "MGY_iPhone",
+          "display_mesh": "MGY_Display_iPhone",
+          "default_image": "mgy_screen_iphone_island_en.png",
+          "resolution": [
+            1206,
+            2622
+          ],
+          "aspect_ratio": 0.46
+        }
+      ]
+    },
+    {
+      "id": "multigravity-watch-hero",
+      "title": "Standalone 46mm Watch Hero (Full Looped Sport Band)",
+      "frozen_source_pose": "Wrist.blend frame 60, centered at origin, rot=(-4, -16, 2) deg",
+      "blend": {
+        "path": "blend/multigravity-watch-hero.blend",
+        "bytes": 724030,
+        "sha256": "68ed778b3134291019ce21fd04500835e0f27195d21c0575ab4be37a1a59872e",
+        "objects": 226,
+        "materials": 27,
+        "packed_images": 1,
+        "collections": [
+          "MGY_Devices",
+          "MGY_Studio_Backdrop",
+          "MGY_Lighting",
+          "MGY_Cameras"
+        ]
+      },
+      "glb": {
+        "path": "glb/multigravity-watch-hero.glb",
+        "bytes": 4510132,
+        "sha256": "fc011ae9873cecc253163b48cc2e731d7d2c0c0bf3e3f3c16ee8f72c1fe0d95b",
+        "meshes": 201,
+        "materials": 12,
+        "embedded_images": 1,
+        "verts_evaluated": 117234,
+        "polys_evaluated": 112041
+      },
+      "device_roots": [
+        "MGY_Watch"
+      ],
+      "studio_backdrop_roots": [
+        "MGY_Backdrop",
+        "MGY_Wavefront"
+      ],
+      "cameras": [
+        {
+          "name": "MGY_Camera_Center_FullBand",
+          "active": true,
+          "lens_mm": 75.0,
+          "shift": [
+            0.0,
+            0.0
+          ],
+          "location": [
+            0.516,
+            -0.1877,
+            39.7408
+          ],
+          "viewport_projection": {
+            "u": [
+              0.37,
+              0.63
+            ],
+            "v": [
+              0.09,
+              0.91
+            ]
+          },
+          "notes": "100% unclipped full looped Sport Loop band with generous margin on all 4 sides."
+        },
+        {
+          "name": "MGY_Camera_Keynote_Right",
+          "active": false,
+          "lens_mm": 75.0,
+          "shift": [
+            0.0,
+            0.0
+          ],
+          "location": [
+            -2.1189,
+            -0.1871,
+            38.7221
+          ],
+          "viewport_projection": {
+            "u": [
+              0.5061,
+              0.7539
+            ],
+            "v": [
+              0.08,
+              0.92
+            ]
+          },
+          "notes": "Right-weighted Keynote hero leaving clean negative space on the left for headlines while keeping full band unclipped."
+        }
+      ],
+      "screen_slots": [
+        {
+          "material": "MGY_Screen_Watch",
+          "tex_node": "MGY_Screen_Tex",
+          "device_root": "MGY_Watch",
+          "display_mesh": "MGY_Display_Watch",
+          "default_image": "mgy_screen_watch_approval_en.png",
+          "resolution": [
+            416,
+            496
+          ],
+          "aspect_ratio": 0.8387
+        }
+      ]
+    }
+  ],
+  "cli_examples": {
+    "iphone_alpha_blend": "blender -b --python scripts/render_device.py -- --input blend/multigravity-iphone-hero.blend --screen my-iphone.png --style alpha --tight-crop --pad 32 --samples 64 --out out/iphone-alpha.png",
+    "iphone_light_glb": "blender -b --python scripts/render_device.py -- --input glb/multigravity-iphone-hero.glb --screen my-iphone-light.png --style light --angle right --samples 64 --res 1920x1080 --out out/iphone-light.png",
+    "watch_alpha_blend": "blender -b --python scripts/render_device.py -- --input blend/multigravity-watch-hero.blend --screen my-watch.png --style alpha --tight-crop --pad 32 --samples 64 --out out/watch-alpha.png",
+    "lineup_dark_blend": "blender -b --python scripts/render_device.py -- --input blend/multigravity-lineup-4devices.blend --screen-map MGY_Screen_iPhone=my-iphone.png --screen-map MGY_Screen_Watch=my-watch.png --style dark --samples 64 --res 1920x1080 --out out/lineup-dark.png"
+  },
+  "bundle": {
+    "filename": "Multigravity-Blender-Rigs-v1.4.zip",
+    "bytes": 13709367,
+    "sha256": "875d3e03bc16bfa353aa4468f761187b81131cec02491c00197881187789359e",
+    "entries": [
+      {
+        "path": "README.md",
+        "uncompressed_bytes": 7044,
+        "compressed_bytes": 3207
+      },
+      {
+        "path": "rigs-manifest.json",
+        "uncompressed_bytes": 12937,
+        "compressed_bytes": 3146
+      },
+      {
+        "path": "blend/multigravity-lineup-4devices.blend",
+        "uncompressed_bytes": 2216987,
+        "compressed_bytes": 2187305
+      },
+      {
+        "path": "blend/multigravity-iphone-hero.blend",
+        "uncompressed_bytes": 1829647,
+        "compressed_bytes": 1826827
+      },
+      {
+        "path": "blend/multigravity-watch-hero.blend",
+        "uncompressed_bytes": 724030,
+        "compressed_bytes": 712318
+      },
+      {
+        "path": "glb/multigravity-lineup-4devices.glb",
+        "uncompressed_bytes": 19047356,
+        "compressed_bytes": 5221051
+      },
+      {
+        "path": "glb/multigravity-iphone-hero.glb",
+        "uncompressed_bytes": 3179948,
+        "compressed_bytes": 1954396
+      },
+      {
+        "path": "glb/multigravity-watch-hero.glb",
+        "uncompressed_bytes": 4510132,
+        "compressed_bytes": 1800013
+      }
+    ]
+  }
+}

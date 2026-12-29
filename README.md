@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <b>简体中文</b> &nbsp;|&nbsp; <a href="README_EN.md">English</a>
+  <b>简体中文</b> &nbsp;|&nbsp; <a href="README_EN.md">English</a> &nbsp;|&nbsp; <a href="AGENTS.md">🤖 AGENTS.md</a> &nbsp;|&nbsp; <a href="catalog.json">📦 catalog.json</a>
 </p>
 
 <p align="center">
@@ -13,12 +13,24 @@
   <a href="https://github.com/GHSaiMo/antigravity-mobile">主代码仓库</a> &nbsp;·&nbsp;
   <a href="https://apps.apple.com/app/id6835508934">App Store</a> &nbsp;·&nbsp;
   <a href="https://play.google.com/store/apps/details?id=com.ghsaimo.multigravity">Google Play</a> &nbsp;·&nbsp;
-  <a href="https://github.com/GHSaiMo/multigravity-media-kit/releases/latest"><b>一键下载完整压缩包 & 视频 B-Roll</b></a>
+  <a href="https://github.com/GHSaiMo/multigravity-media-kit/releases/latest"><b>一键下载完整压缩包 · 3D 工程 · 视频 B-Roll</b></a>
 </p>
 
-本仓库面向 **视频 UP 主、X (Twitter) / 小红书 / 即刻博主、技术媒体与社区分享者**，集中提供 **Multigravity（Google Antigravity 开源原生移动伴侣）** 的中英双语高清实机渲染图、**无背景透明底 Alpha PNG 元件**、纯净无框原图、无字幕视频空镜与事实速查表。
+本仓库面向 **视频 UP 主、X (Twitter) / 小红书 / 即刻博主、技术媒体、社区分享者及创作者的 AI Agent**，集中提供 **Multigravity（Google Antigravity 开源原生移动伴侣）** 的中英双语高清实机渲染图、**无白边纯透明底 Alpha 3D 元件**、**独立 UI 原子透明贴片**、可自定义换屏的 **Blender `.blend` / 通用 `.glb` 3D 工程源码**、纯净无框原图、无字幕视频空镜与事实速查表。
 
-> **免逐一申请授权声明**：本仓库内所有素材均**免费开放**用于商业或非商业视频（含开启平台流量的评测/教程/口播）、图文分享、PPT 与二次剪辑，无需私信审批。仅请保持 Logo 原始比例、不冒充官方账号、不将本地网关误标为“账号反代/破解工具”。详见 [LICENSE.md](LICENSE.md)。
+> **免逐一申请授权声明**：本仓库及 Releases 内所有素材均**免费开放**用于商业或非商业视频（含开启平台流量的评测/教程/口播）、图文分享、PPT 与二次剪辑，无需私信审批。仅请保持 Logo 原始比例、不冒充官方账号、不将本地网关误标为“账号反代/破解工具”。3D 设备样机及第三方商标声明详见 [LICENSE.md](LICENSE.md)。
+
+---
+
+## 🤖 发给你的 AI Agent 直接调用（Agent-Native）
+
+如果你使用 **Claude Code、Codex、Antigravity、Cursor 或 Remotion / 视频剪辑 Agent** 制作内容，直接把下面这句话发给它——无需全量克隆，Agent 会自动读 [`AGENTS.md`](AGENTS.md) 与 [`catalog.json`](catalog.json) 按需直取透明图、UI 贴片或跑 Blender 自定义换屏渲染：
+
+```text
+请先阅读 https://raw.githubusercontent.com/GHSaiMo/multigravity-media-kit/main/AGENTS.md 和 https://raw.githubusercontent.com/GHSaiMo/multigravity-media-kit/main/catalog.json ，按需直取 Multigravity 官方透明 3D 设备图、独立 UI 贴片或事实速查表，帮我制作本期视频/封面/图文素材（严格遵循零洋红规范与 @MultigravityApp 官方口径）。
+```
+
+> 机器可读索引：[`AGENTS.md`](AGENTS.md)（双语 Agent 操作手册） · [`llms.txt`](llms.txt)（AI 发现清单） · [`catalog.json`](catalog.json)（全库文件尺寸 / SHA-256 / Alpha 校验 / Raw 直链） · [`06-creator-brief/blender-rigs-manifest.json`](06-creator-brief/blender-rigs-manifest.json)（3D 工程槽位清单）。
 
 ---
 
@@ -27,11 +39,12 @@
 | 你的创作场景 | 推荐直达目录 / 入口 | 拿来就能干嘛 |
 | :--- | :--- | :--- |
 | **发 X / 小红书 / 即刻图文** | [`02-ready-to-post/zh/`](02-ready-to-post/zh/) · [`en/`](02-ready-to-post/en/) | 5 张 16:9 高清无死字精选图，挑 4 张直接凑 X 四图联排 |
-| **剪 B 站 / YouTube / 抖音视频** | [`03-blender-renders/transparent/zh/`](03-blender-renders/transparent/zh/) + [Releases 视频 B-Roll](https://github.com/GHSaiMo/multigravity-media-kit/releases/latest) | **透明底 Alpha 3D 设备 PNG** 直接拖进剪映/PR/达芬奇做飞入、画中画与任意换底；搭配无字幕无 BGM 空镜 |
-| **做浅色封面 / PPT / 公众号排版** | [`03-blender-renders/studio-light/zh/`](03-blender-renders/studio-light/zh/) | Apple 极简浅灰棚拍 + `v1.4.0` 原生浅色模式 UI，彻底告别黑底沉重感 |
+| **剪 B 站 / YouTube / Remotion 视频** | [`03-blender-renders/transparent/zh/`](03-blender-renders/transparent/zh/) + [`07-ui-components/zh/`](07-ui-components/zh/) | **紧裁 32px 留白、零光晕污点的透明 3D 设备 PNG** + **灵动岛/小组件/锁屏/手表独立圆角 UI 贴片**，直接拖进剪映/PR/达芬奇/Remotion 做弹簧飞入 |
+| **做浅色封面 / PPT / 公众号排版** | [`03-blender-renders/studio-light/zh/`](03-blender-renders/studio-light/zh/) | Apple 瓷白棚拍（零泛白雾感）+ `v1.4.0` 原生浅色模式 UI |
+| **换自己的截图 / 自定义 3D 镜头角度** | [Releases `Multigravity-Blender-Rigs-v1.4.zip`](https://github.com/GHSaiMo/multigravity-media-kit/releases/latest) + [`scripts/render_device.py`](scripts/render_device.py) | 3 套便携 3D 硬件工程（Blender 5.x `.blend` 纹理全打包 + 通用 `.glb` 适配 Blender 3.6/4.x / C4D / Spline / Three.js），一行 CLI 自动换屏渲染 |
 | **套自己的设备壳 / 局部放大特写** | [`04-raw-screenshots/zh/`](04-raw-screenshots/zh/) · [`en/`](04-raw-screenshots/en/) | 覆盖 iPhone（深/浅）、iPad、iPhone Duo 折叠屏、Apple Watch、Android 全平台纯净无框 PNG |
 | **写口播稿 / 核对参数与外链** | [`06-creator-brief/fact-sheet-zh.md`](06-creator-brief/fact-sheet-zh.md) · [`links-and-handles.md`](06-creator-brief/links-and-handles.md) | 15/35/60 字定位、v1.4.0 核心亮点、安全口径与一键安装命令 |
-| **懒得逐张下？打包带走** | **[GitHub Releases 完整包下载](https://github.com/GHSaiMo/multigravity-media-kit/releases/latest)** | 提供 `Multigravity-Media-Kit-ZH.zip`、`Multigravity-Media-Kit-EN.zip` 与高清无字 B-Roll MP4 |
+| **懒得逐张下？打包带走** | **[GitHub Releases 完整包下载](https://github.com/GHSaiMo/multigravity-media-kit/releases/latest)** | 提供 `Multigravity-Media-Kit-ZH.zip`、`EN.zip`、`Blender-Rigs-v1.4.zip` 与 5 条无字无 BGM 空镜 MP4 |
 
 ---
 
@@ -70,12 +83,55 @@
 
 ---
 
-## 🧊 二、Blender 3D 实机渲染库（3 种风格 · 全程零文字遮挡）
+## 🧩 二、独立 UI 原子透明贴片（`07-ui-components/` · 视频动效 & 封面神装）
 
-全部使用 Blender Cycles 光线追踪实机渲染（1920×1080 无损 PNG），按背景风格分 3 套，**零水印、零死版本号**：
+专供 **剪映 / Premiere / DaVinci / Remotion / 封面排版** 直接做悬浮弹出、画中画与弹簧动效的 **精确 Apple 连续圆角透明 PNG**（全部通过 `scripts/verify-assets.py` 像素级门禁：`dirtyZeroAlpha = 0`、四角纯透明、零背景残边）：
 
-### 1. 透明底 Alpha 元件（视频剪辑 & 封面合成神装）
-纯 RGBA 透明通道 PNG，可直接拖入 **剪映 / CapCut / Premiere / Final Cut / DaVinci Resolve / Figma / Canva** 自由换底色、做缩放飞入与画中画：
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <a href="07-ui-components/zh/dynamic-island-approval.png"><img src="07-ui-components/zh/dynamic-island-approval.png" alt="灵动岛展开审批透明贴片" /></a><br/>
+      <b>灵动岛展开审批胶囊</b><br/>
+      <sub><code>1122×480</code> · <a href="07-ui-components/zh/dynamic-island-approval.png">中文 PNG</a> · <a href="07-ui-components/en/dynamic-island-approval.png">EN PNG</a></sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="07-ui-components/zh/lockscreen-live-activity.png"><img src="07-ui-components/zh/lockscreen-live-activity.png" alt="锁屏 Live Activity 审批卡片透明贴片" /></a><br/>
+      <b>锁屏 Live Activity 交互卡片</b><br/>
+      <sub><code>1122×332</code> · <a href="07-ui-components/zh/lockscreen-live-activity.png">中文 PNG</a> · <a href="07-ui-components/en/lockscreen-live-activity.png">EN PNG</a></sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="07-ui-components/zh/home-widget-4x4.png"><img src="07-ui-components/zh/home-widget-4x4.png" alt="iOS 4x4 额度小组件透明贴片" width="220" /></a><br/>
+      <b>4×4 实时额度与会话小组件</b><br/>
+      <sub><code>1049×1095</code> · <a href="07-ui-components/zh/home-widget-4x4.png">中文 PNG</a> · <a href="07-ui-components/en/home-widget-4x4.png">EN PNG</a></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="33%">
+      <a href="07-ui-components/zh/quota-reset-vault.png"><img src="07-ui-components/zh/quota-reset-vault.png" alt="额度重置保险库卡片透明贴片" width="200" /></a><br/>
+      <b>5h/7d 额度与重置保险库</b><br/>
+      <sub><code>1114×1319</code> · <a href="07-ui-components/zh/quota-reset-vault.png">中文 PNG</a> · <a href="07-ui-components/en/quota-reset-vault.png">EN PNG</a></sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="07-ui-components/zh/watch-approval-card.png"><img src="07-ui-components/zh/watch-approval-card.png" alt="Apple Watch 审批圆角界面透明贴片" width="170" /></a><br/>
+      <b>Apple Watch 抬腕审批卡片</b><br/>
+      <sub><code>416×496</code> · <a href="07-ui-components/zh/watch-approval-card.png">中文 PNG</a> · <a href="07-ui-components/en/watch-approval-card.png">EN PNG</a></sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="07-ui-components/zh/watch-complications.png"><img src="07-ui-components/zh/watch-complications.png" alt="Apple Watch 表盘复杂功能透明贴片" width="170" /></a><br/>
+      <b>Apple Watch 表盘复杂功能</b><br/>
+      <sub><code>416×496</code> · <a href="07-ui-components/zh/watch-complications.png">中文 PNG</a> · <a href="07-ui-components/en/watch-complications.png">EN PNG</a></sub>
+    </td>
+  </tr>
+</table>
+
+---
+
+## 🧊 三、Blender 3D 实机渲染库（3 种风格 · 全程零文字遮挡）
+
+全部使用 Blender Cycles 光线追踪实机渲染，按背景风格分为 3 套，**零水印、零死版本号**：
+
+### 1. 透明底 Alpha 元件（紧裁 32px 安全边距 · 零光晕污点）
+纯 8-bit RGBA 透明通道 PNG，自动紧裁多余画布并四边保留 `32px` 透明安全边距（完整表带不裁边、`dirtyZeroAlpha = 0`），可直接拖入 **剪映 / CapCut / Premiere / Final Cut / DaVinci Resolve / Remotion / Figma / Canva** 自由换底色与缩放飞入：
 
 <table>
   <tr>
@@ -85,31 +141,31 @@
       <sub><a href="03-blender-renders/transparent/zh/lineup-4devices-alpha.png">中文 PNG</a> · <a href="03-blender-renders/transparent/en/lineup-4devices-alpha.png">English PNG</a></sub>
     </td>
     <td align="center" width="33%">
-      <a href="03-blender-renders/transparent/zh/iphone-island-alpha.png"><img src="03-blender-renders/transparent/zh/iphone-island-alpha.png" alt="iPhone 灵动岛审批透明底 PNG" /></a><br/>
+      <a href="03-blender-renders/transparent/zh/iphone-island-alpha.png"><img src="03-blender-renders/transparent/zh/iphone-island-alpha.png" alt="iPhone 灵动岛审批透明底 PNG" height="220" /></a><br/>
       <b>iPhone 灵动岛审批（Alpha）</b><br/>
       <sub><a href="03-blender-renders/transparent/zh/iphone-island-alpha.png">中文 PNG</a> · <a href="03-blender-renders/transparent/en/iphone-island-alpha.png">English PNG</a></sub>
     </td>
     <td align="center" width="33%">
-      <a href="03-blender-renders/transparent/zh/watch-approval-alpha.png"><img src="03-blender-renders/transparent/zh/watch-approval-alpha.png" alt="Apple Watch 命令审批透明底 PNG" /></a><br/>
-      <b>Apple Watch 审批（Alpha）</b><br/>
+      <a href="03-blender-renders/transparent/zh/watch-approval-alpha.png"><img src="03-blender-renders/transparent/zh/watch-approval-alpha.png" alt="Apple Watch 命令审批透明底 PNG" height="220" /></a><br/>
+      <b>Apple Watch 完整表带审批（Alpha）</b><br/>
       <sub><a href="03-blender-renders/transparent/zh/watch-approval-alpha.png">中文 PNG</a> · <a href="03-blender-renders/transparent/en/watch-approval-alpha.png">English PNG</a></sub>
     </td>
   </tr>
   <tr>
     <td align="center" width="50%" colspan="2">
-      <a href="03-blender-renders/transparent/zh/iphone-home-light-alpha.png"><img src="03-blender-renders/transparent/zh/iphone-home-light-alpha.png" alt="iPhone 浅色模式透明底 PNG" width="360" /></a><br/>
-      <b>iPhone 浅色模式主屏（Alpha）</b><br/>
+      <a href="03-blender-renders/transparent/zh/iphone-home-light-alpha.png"><img src="03-blender-renders/transparent/zh/iphone-home-light-alpha.png" alt="iPhone 浅色模式透明底 PNG" height="220" /></a><br/>
+      <b>iPhone 浅色模式（Alpha）</b><br/>
       <sub><a href="03-blender-renders/transparent/zh/iphone-home-light-alpha.png">中文 PNG</a> · <a href="03-blender-renders/transparent/en/iphone-home-light-alpha.png">English PNG</a></sub>
     </td>
     <td align="center" width="50%">
-      <a href="03-blender-renders/transparent/zh/ipad-plan-light-alpha.png"><img src="03-blender-renders/transparent/zh/ipad-plan-light-alpha.png" alt="iPad 浅色计划审批透明底 PNG" /></a><br/>
+      <a href="03-blender-renders/transparent/zh/ipad-plan-light-alpha.png"><img src="03-blender-renders/transparent/zh/ipad-plan-light-alpha.png" alt="iPad 浅色计划审批透明底 PNG" height="220" /></a><br/>
       <b>iPad 浅色 Plan 审批（Alpha）</b><br/>
       <sub><a href="03-blender-renders/transparent/zh/ipad-plan-light-alpha.png">中文 PNG</a> · <a href="03-blender-renders/transparent/en/ipad-plan-light-alpha.png">English PNG</a></sub>
     </td>
   </tr>
 </table>
 
-### 2. 浅灰极简棚拍（Studio Light · 适配浅色排版与小红书/公众号）
+### 2. 浅灰瓷白棚拍（Studio Light · `1920×1080` 无损 PNG）
 <table>
   <tr>
     <td align="center" width="50%">
@@ -125,7 +181,7 @@
   </tr>
 </table>
 
-### 3. 暗调钛金棚拍（Studio Dark · Keynote 极客质感）
+### 3. 暗调钛金棚拍（Studio Dark · `1920×1080` Keynote 极客质感）
 完整 4 张 1080p 无损 PNG 位于 [`03-blender-renders/studio-dark/zh/`](03-blender-renders/studio-dark/zh/) 与 [`03-blender-renders/studio-dark/en/`](03-blender-renders/studio-dark/en/)：
 - `lineup-4devices-dark.png`（四端全家福）
 - `iphone-island-dark.png`（灵动岛审批 + 主屏小组件）
@@ -134,7 +190,32 @@
 
 ---
 
-## 📱 三、全平台纯净无框原图（Raw Screenshots）
+## 🛠️ 四、开源 3D 工程源码（`.blend` + 通用 `.glb` + 一键换屏 CLI）
+
+想要**把你自己的截图换上 3D 手机/平板/手表**，或自由调整机位、做 3D 运镜？我们已将全套便携 3D 工程打包至 **[GitHub Releases `Multigravity-Blender-Rigs-v1.4.zip`](https://github.com/GHSaiMo/multigravity-media-kit/releases/latest)**（`13.1 MiB`，双格式零断链），并配套跨平台自动化脚本 [`scripts/render_device.py`](scripts/render_device.py)：
+
+| 工程包内模型 | `.blend`（Blender 5.x 纹理全打包） | `.glb`（通用 glTF 2.0） | 标准屏幕材质槽位与比例 |
+| :--- | :--- | :--- | :--- |
+| **四端全家福** | `blend/multigravity-lineup-4devices.blend` | `glb/multigravity-lineup-4devices.glb` | `MGY_Screen_MacBook` (`2840×1620`) · `MGY_Screen_iPad` (`2064×2752`) · `MGY_Screen_iPhone` (`1206×2622`) · `MGY_Screen_Watch` (`416×496`) |
+| **iPhone 单机** | `blend/multigravity-iphone-hero.blend` | `glb/multigravity-iphone-hero.glb` | `MGY_Screen_iPhone` (`1206×2622`) |
+| **Apple Watch 46mm** | `blend/multigravity-watch-hero.blend` | `glb/multigravity-watch-hero.glb` | `MGY_Screen_Watch` (`416×496`)，双机位（居中完整表带 / 右偏 Keynote 留白） |
+
+- **软件兼容性**：**Blender 5.x** 直接使用 `blend/*.blend`（含完整 Cycles 棚拍材质与灯光、默认关闭 Glare 防透明污点）；**Blender 3.6 / 4.x、Cinema 4D、Spline、Three.js、Keynote** 请使用 `glb/*.glb`。
+- **一行命令自动换屏渲染**（自动识别 `OPTIX → CUDA → METAL → HIP → CPU`，透明模式自动清零 `alpha=0` 脏像素并紧裁留白）：
+
+```bash
+blender -b --python scripts/render_device.py -- \
+  --input /path/to/blend/multigravity-iphone-hero.blend \
+  --screen /path/to/my-screenshot.png \
+  --style alpha --tight-crop --pad 32 \
+  --out my-iphone-3d-alpha.png
+```
+
+> 完整参数说明与机器可读槽位表见 [`AGENTS.md`](AGENTS.md) 与 [`06-creator-brief/blender-rigs-manifest.json`](06-creator-brief/blender-rigs-manifest.json)。所有 3D 样机均为程序化通用硬件外观模型，详见 [LICENSE.md](LICENSE.md)。
+
+---
+
+## 📱 五、全平台纯净无框原图（Raw Screenshots）
 
 适合自己套样机壳、做局部放大高亮或长文分步图解，完整目录见 [`04-raw-screenshots/zh/`](04-raw-screenshots/zh/) 与 [`04-raw-screenshots/en/`](04-raw-screenshots/en/)：
 
@@ -147,7 +228,7 @@
 
 ---
 
-## 🏷️ 四、品牌基础资产（Logo、App Icon 与色板）
+## 🏷️ 六、品牌基础资产（Logo、App Icon 与色板）
 
 <table>
   <tr>
@@ -159,7 +240,7 @@
     <td align="center" width="25%">
       <a href="01-brand/app-icon-rounded-1024.png"><img src="01-brand/app-icon-rounded-1024.png" width="90" alt="App Icon 圆角版" /></a><br/>
       <b>App Icon（1024px）</b><br/>
-      <sub><a href="01-brand/app-icon-rounded-1024.png">透明圆角 PNG</a> · <a href="01-brand/app-icon-1024.png">满幅方形 PNG</a></sub>
+      <sub><a href="01-brand/app-icon-rounded-1024.png">连续圆角透明 PNG</a> · <a href="01-brand/app-icon-1024.png">满幅方形 PNG</a></sub>
     </td>
     <td align="center" width="25%">
       <a href="01-brand/logo-mono-dark.svg"><img src="01-brand/logo-mono-dark-1024.png" width="110" alt="深色单色 Logo" /></a><br/>
@@ -167,9 +248,9 @@
       <sub><a href="01-brand/logo-mono-dark.svg">SVG 矢量</a> · <a href="01-brand/logo-mono-dark-1024.png">透明 PNG</a></sub>
     </td>
     <td align="center" width="25%">
-      <a href="01-brand/logo-mono-light.svg"><img src="01-brand/avatar-circle-1024.png" width="90" alt="圆形头像与浅色单色 Logo" /></a><br/>
-      <b>白字单色 & 社交头像</b><br/>
-      <sub><a href="01-brand/logo-mono-light.svg">纯白 SVG</a> · <a href="01-brand/logo-mono-light-1024.png">纯白 PNG</a> · <a href="01-brand/avatar-circle-1024.png">头像</a></sub>
+      <a href="01-brand/logo-mono-light.svg"><img src="01-brand/avatar-circle-1024.png" width="90" alt="圆形透明头像与浅色单色 Logo" /></a><br/>
+      <b>白字单色 & 圆形头像</b><br/>
+      <sub><a href="01-brand/logo-mono-light.svg">纯白 SVG</a> · <a href="01-brand/logo-mono-light-1024.png">纯白 PNG</a> · <a href="01-brand/avatar-circle-1024.png">透明圆形头像</a></sub>
     </td>
   </tr>
 </table>
@@ -178,16 +259,17 @@
 
 ---
 
-## 🎬 五、无字幕视频空镜（Video B-Roll）与一键打包下载
+## 🎬 七、无字幕视频空镜（Video B-Roll）与一键打包下载
 
-为保持本仓库轻量、秒级克隆，MP4 视频空镜与完整压缩包托管在 **[GitHub Releases](https://github.com/GHSaiMo/multigravity-media-kit/releases/latest)**：
+为保持本仓库轻量、秒级克隆，MP4 视频空镜、Blender 3D 工程源码与完整压缩包托管在 **[GitHub Releases](https://github.com/GHSaiMo/multigravity-media-kit/releases/latest)**：
 
-- `Multigravity-Media-Kit-ZH.zip` / `Multigravity-Media-Kit-EN.zip`：对应语种全部品牌文件 + 精选即发图 + Blender 深/浅/透明 3D 渲染 + 全平台原图 + 文案速查表；
+- `Multigravity-Media-Kit-ZH.zip` / `Multigravity-Media-Kit-EN.zip`：对应语种全套品牌文件 + 精选即发图 + Blender 深/浅/透明 3D 渲染 + 独立 UI 透明贴片 + 全平台原图 + 文案速查表；
+- `Multigravity-Blender-Rigs-v1.4.zip`：3 套便携 `.blend` + `.glb` 3D 硬件工程包；
 - **干净视频 B-Roll**：含 iPhone 灵动岛审批、配额切换、Swarm 协同、iPad 分屏等无字幕、无 BGM、零水印实机录屏，详细列表见 [`05-video-broll/README.md`](05-video-broll/README.md)。
 
 ---
 
-## 📋 六、创作者速查口径（防说错）
+## 📋 八、创作者速查口径（防说错）
 
 - **一句话介绍**：Multigravity 是 Google Antigravity 的开源原生移动伴侣（MIT 协议，非 Google 官方），支持 iOS / iPadOS / watchOS / Android / Web。
 - **架构与安全**：宿主机本地运行轻量 Go 网关（`mgy`），手机经局域网、Tailscale、IPv6 或零知识端到端加密（E2EE）中继直连你自己的工作区，**手机端不存 Google 密码**。
