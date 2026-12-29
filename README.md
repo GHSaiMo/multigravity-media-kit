@@ -198,4 +198,4 @@
 
 ## 🤝 互动与补充素材需求
 
-如果你在制作评测视频或长文时需要**特定角度的 3D 渲染图、特定功能录屏、或横/竖屏自定义构图**，欢迎直接提 [Issue](https://github.com/GHSaiMo/multigravity-media-kit/issues) 或在 X 上 `@GHSaiMo`——作品发布后也欢迎 `@` 我们转发助力！
+如果你在制作评测视频或长文时需要**特定角度的 3D 渲染图、特定功能录屏、或横/竖屏自定义构图**，欢迎直接提 [Issue](https://github.com/GHSaiMo/multigravity-media-kit/issues) 或在 X 上 `@MultigravityApp`——作品发布后也欢迎 `@` 我们转发助力！

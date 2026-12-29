@@ -153,4 +153,4 @@ To keep `git clone` fast and lightweight, MP4 B-roll clips and bundled ZIP packs
 - **Quick start**: `brew install GHSaiMo/tap/mgy` → run `mgy` → scan QR code in the **Multigravity** app (or tap **Demo Mode** inside the app to explore & screen-record in 5 seconds without a host).
 - **Full talking points & official links**: [`06-creator-brief/fact-sheet-en.md`](06-creator-brief/fact-sheet-en.md) · [`06-creator-brief/links-and-handles.md`](06-creator-brief/links-and-handles.md).
 
-Need a specific 3D angle, custom screen recording, or creator collab? Open an [Issue](https://github.com/GHSaiMo/multigravity-media-kit/issues) or tag `@GHSaiMo` on X — we're happy to amplify your post!
+Need a specific 3D angle, custom screen recording, or creator collab? Open an [Issue](https://github.com/GHSaiMo/multigravity-media-kit/issues) or tag `@MultigravityApp` on X — we're happy to amplify your post!

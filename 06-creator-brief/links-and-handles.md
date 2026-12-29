@@ -12,4 +12,4 @@
 | **Direct APK & 宿主机安装包** | https://github.com/GHSaiMo/antigravity-mobile/releases/latest | macOS / Linux / Windows / Android APK |
 | **iOS TestFlight 公测** | https://testflight.apple.com/join/YM7f4aSK | 抢先体验新特性 |
 | **Homebrew 一键安装** | `brew install GHSaiMo/tap/mgy` | macOS / Linux 宿主机网关 |
-| **官方 X (Twitter)** | https://x.com/GHSaiMo | 欢迎发布时 `@GHSaiMo` 互动转发 |
+| **官方 X (Twitter)** | https://x.com/MultigravityApp | 欢迎发布时 `@MultigravityApp` 互动转发 |
