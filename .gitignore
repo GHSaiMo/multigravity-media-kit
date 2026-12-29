@@ -1,0 +1,7 @@
+.DS_Store
+Thumbs.db
+*.tmp
+*.mp4
+*.mov
+*.zip
+!05-video-broll/README.md
